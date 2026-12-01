@@ -14,6 +14,8 @@ const errorMiddleware: ErrorRequestHandler = (
     return;
   }
 
+  console.error("UNEXPECTED ERROR:", error);
+
   res.status(500).json({ status: "error", message: "Internal server error" });
 };
 
