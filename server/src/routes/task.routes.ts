@@ -4,6 +4,7 @@ import validate from "../middlewares/validate.middleware.js";
 import { createTaskSchema, updateTaskSchema } from "../schemas/task.schema.js";
 import {
   createTaskController,
+  deleteTaskController,
   getProjectTasksController,
   getTaskByIdController,
   updateTaskController,
@@ -28,5 +29,7 @@ router.patch(
   validate(updateTaskSchema),
   updateTaskController,
 );
+
+router.delete("/:taskId", authMiddleware, deleteTaskController);
 
 export default router;

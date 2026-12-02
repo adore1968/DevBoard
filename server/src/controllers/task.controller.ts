@@ -1,6 +1,7 @@
 import type { RequestHandler } from "express";
 import {
   createTask,
+  deleteTask,
   getProjectTasks,
   getTaskById,
   updateTask,
@@ -90,6 +91,28 @@ export const updateTaskController: RequestHandler = (req, res, next) => {
   updateTask(taskId, req.user.id, req.body)
     .then((task) => {
       res.status(200).json({ status: "success", data: { task } });
+    })
+    .catch(next);
+};
+
+export const deleteTaskController: RequestHandler = (req, res, next) => {
+  if (!req.user) {
+    res
+      .status(401)
+      .json({ status: "error", message: "Authentication required" });
+    return;
+  }
+
+  const { taskId } = req.params;
+
+  if (typeof taskId !== "string") {
+    res.status(400).json({ status: "error", message: "Invalid task ID" });
+    return;
+  }
+
+  deleteTask(taskId, req.user.id)
+    .then((result) => {
+      res.status(200).json({ status: "success", data: result });
     })
     .catch(next);
 };

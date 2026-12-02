@@ -128,3 +128,21 @@ export const updateTask = async (
     updatedAt: task.updatedAt,
   };
 };
+
+export const deleteTask = async (taskId: string, userId: string) => {
+  const task = await Task.findById(taskId);
+
+  if (!task) {
+    throw new AppError("Task not found", 404);
+  }
+
+  const project = await Project.findOne({ _id: task.project, owner: userId });
+
+  if (!project) {
+    throw new AppError("Task not found", 404);
+  }
+
+  await task.deleteOne();
+
+  return { message: "Task deleted successfully" };
+};
