@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useAuth } from "../hooks/useAuth";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 const loginSchema = z.object({
@@ -77,6 +77,16 @@ function LoginPage() {
         >
           Ingresar
         </button>
+
+        <p className="text-center text-sm text-gray-600">
+          ¿No tenes una cuenta?{" "}
+          <Link
+            to="/register"
+            className="font-semibold text-blue-600 hover:underline"
+          >
+            Crear cuenta
+          </Link>
+        </p>
       </form>
     </main>
   );
