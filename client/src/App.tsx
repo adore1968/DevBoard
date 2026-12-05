@@ -5,6 +5,7 @@ import DashboardPage from "./pages/DashboardPage";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import GuestRoute from "./routes/GuestRoute";
 import ProjectsPage from "./pages/ProjectsPage";
+import ProjectDetailsPage from "./pages/ProjectDetailsPage";
 
 function App() {
   return (
@@ -19,6 +20,8 @@ function App() {
           <Route path="/dashboard" element={<DashboardPage />} />
 
           <Route path="/projects" element={<ProjectsPage />} />
+
+          <Route path="/projects/:projectId" element={<ProjectDetailsPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar";
 import useProjects from "../hooks/useProjects";
 import type { Project } from "../types/project.types";
 import { deleteProject } from "../api/project.api";
+import { useNavigate } from "react-router-dom";
 
 function ProjectsPage() {
   const {
@@ -16,6 +17,8 @@ function ProjectsPage() {
     removeProjectFromList,
   } = useProjects();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  const navigate = useNavigate();
 
   const handleDeleteProject = async (projectId: string) => {
     const confirmed = window.confirm(
@@ -138,6 +141,13 @@ function ProjectsPage() {
                   </div>
 
                   <div className="mt-5 flex justify-end gap-3 border-t border-slate-100 pt-4">
+                    <button
+                      onClick={() => navigate(`/projects/${project.id}`)}
+                      className="cursor-pointer rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-900"
+                    >
+                      Ver proyecto
+                    </button>
+
                     <button
                       onClick={() => setSelectedProject(project)}
                       className="cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
