@@ -23,7 +23,32 @@ function useProjects() {
     loadProjects();
   }, []);
 
-  return { projects, loading, error };
+  const addProject = (project: Project) => {
+    setProjects((currentProjects) => [project, ...currentProjects]);
+  };
+
+  const updateProjectInList = (updatedProject: Project) => {
+    setProjects((currentProjects) =>
+      currentProjects.map((project) =>
+        project.id === updatedProject.id ? updatedProject : project,
+      ),
+    );
+  };
+
+  const removeProjectFromList = (projectId: string) => {
+    setProjects((currentProjects) =>
+      currentProjects.filter((project) => project.id !== projectId),
+    );
+  };
+
+  return {
+    projects,
+    loading,
+    error,
+    addProject,
+    updateProjectInList,
+    removeProjectFromList,
+  };
 }
 
 export default useProjects;

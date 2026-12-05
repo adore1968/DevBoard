@@ -31,7 +31,7 @@ export const updateProject = async (
 ): Promise<Project> => {
   const response = await api.patch(`/projects/${projectId}`, data);
 
-  return response.data.data;
+  return response.data.data.project;
 };
 
 export const deleteProject = async (

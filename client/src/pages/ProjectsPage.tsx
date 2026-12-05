@@ -1,9 +1,36 @@
+import { useState } from "react";
 import CreateProjectForm from "../components/CreateProjectForm";
+import EditProjectForm from "../components/EditProjectForm";
 import Navbar from "../components/Navbar";
 import useProjects from "../hooks/useProjects";
+import type { Project } from "../types/project.types";
+import { deleteProject } from "../api/project.api";
 
 function ProjectsPage() {
-  const { projects, loading, error } = useProjects();
+  const {
+    projects,
+    loading,
+    error,
+    addProject,
+    updateProjectInList,
+    removeProjectFromList,
+  } = useProjects();
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  const handleDeleteProject = async (projectId: string) => {
+    const confirmed = window.confirm(
+      "¿Estás seguro de que querés eliminar este proyecto? También se eliminarán sus tareas.",
+    );
+
+    if (!confirmed) return;
+
+    try {
+      await deleteProject(projectId);
+      removeProjectFromList(projectId);
+    } catch {
+      alert("No se pudo eliminar el proyecto");
+    }
+  };
 
   return (
     <main className="min-h-screen bg-slate-100">
@@ -17,7 +44,17 @@ function ProjectsPage() {
           </p>
         </header>
 
-        <CreateProjectForm />
+        <CreateProjectForm onProjectCreated={addProject} />
+
+        {selectedProject && (
+          <EditProjectForm
+            project={selectedProject}
+            onProjectUpdated={(updatedProject) => {
+              updateProjectInList(updatedProject);
+              setSelectedProject(null);
+            }}
+          />
+        )}
 
         <section>
           <div className="mb-5 flex items-center justify-between">
@@ -98,6 +135,22 @@ function ProjectsPage() {
                         ? new Date(project.dueDate).toLocaleDateString("es-AR")
                         : "Sin definir"}
                     </p>
+                  </div>
+
+                  <div className="mt-5 flex justify-end gap-3 border-t border-slate-100 pt-4">
+                    <button
+                      onClick={() => setSelectedProject(project)}
+                      className="cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+                    >
+                      Editar
+                    </button>
+
+                    <button
+                      onClick={() => handleDeleteProject(project.id)}
+                      className="cursor-pointer rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700"
+                    >
+                      Eliminar
+                    </button>
                   </div>
                 </article>
               ))}

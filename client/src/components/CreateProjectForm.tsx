@@ -4,12 +4,18 @@ import { createProjectSchema } from "../utils/project.schema";
 import { z } from "zod";
 import { useState } from "react";
 import { createProject } from "../api/project.api";
+import type { Project } from "../types/project.types";
 
-function CreateProjectForm() {
+interface CreateProjectFormProps {
+  onProjectCreated: (project: Project) => void;
+}
+
+function CreateProjectForm({ onProjectCreated }: CreateProjectFormProps) {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    reset,
+    formState: { errors, isSubmitting },
   } = useForm<
     z.input<typeof createProjectSchema>,
     unknown,
@@ -27,7 +33,9 @@ function CreateProjectForm() {
     setServerError("");
 
     try {
-      await createProject(data);
+      const newProject = await createProject(data);
+      onProjectCreated(newProject);
+      reset();
     } catch {
       setServerError("No se pudo crear el proyecto");
     }
@@ -127,9 +135,10 @@ function CreateProjectForm() {
         <div className="flex justify-end border-t border-slate-100 pt-5">
           <button
             type="submit"
-            className="rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2"
+            className="rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+            disabled={isSubmitting}
           >
-            Crear proyecto
+            {isSubmitting ? "Creando..." : "Crear proyecto"}
           </button>
         </div>
       </form>
