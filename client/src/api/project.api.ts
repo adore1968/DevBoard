@@ -14,7 +14,7 @@ export const getProjects = async (): Promise<Project[]> => {
 export const getProjectById = async (projectId: string): Promise<Project> => {
   const response = await api.get(`/projects/${projectId}`);
 
-  return response.data.data;
+  return response.data.data.project;
 };
 
 export const createProject = async (
