@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import type { CreateTaskData, Task } from "../types/task.types";
-import { createTask, getProjectTasks } from "../api/task.api";
+import type { CreateTaskData, Task, UpdateTaskData } from "../types/task.types";
+import { createTask, getProjectTasks, updateTask } from "../api/task.api";
 
 interface UseTasksProps {
   projectId: string;
@@ -14,6 +14,8 @@ function useTasks({ projectId }: UseTasksProps) {
   useEffect(() => {
     const loadTasks = async () => {
       try {
+        if (!projectId) return;
+
         const data = await getProjectTasks(projectId);
         setTasks(data);
       } catch {
@@ -34,7 +36,17 @@ function useTasks({ projectId }: UseTasksProps) {
     return newTask;
   };
 
-  return { tasks, loading, error, addTask };
+  const updateTaskInList = async (taskId: string, data: UpdateTaskData) => {
+    const updatedTask = await updateTask(taskId, data);
+
+    setTasks((currentTasks) =>
+      currentTasks.map((task) => (task.id === taskId ? updatedTask : task)),
+    );
+
+    return updatedTask;
+  };
+
+  return { tasks, loading, error, addTask, updateTaskInList };
 }
 
 export default useTasks;

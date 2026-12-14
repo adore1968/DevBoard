@@ -22,7 +22,7 @@ export const createProject = async (
 ): Promise<Project> => {
   const response = await api.post("/projects", project);
 
-  return response.data.data;
+  return response.data.data.project;
 };
 
 export const updateProject = async (

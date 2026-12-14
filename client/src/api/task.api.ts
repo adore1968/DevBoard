@@ -3,7 +3,8 @@ import api from "./axios";
 
 export const getProjectTasks = async (projectId: string): Promise<Task[]> => {
   const response = await api.get(`/tasks/project/${projectId}`);
-  return response.data.data;
+
+  return response.data.data.tasks;
 };
 
 export const createTask = async (
@@ -11,7 +12,8 @@ export const createTask = async (
   data: CreateTaskData,
 ): Promise<Task> => {
   const response = await api.post(`/tasks/project/${projectId}`, data);
-  return response.data.data;
+
+  return response.data.data.task;
 };
 
 export const updateTask = async (
