@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import type { CreateTaskData, Task, UpdateTaskData } from "../types/task.types";
-import { createTask, getProjectTasks, updateTask } from "../api/task.api";
+import {
+  createTask,
+  getProjectTasks,
+  updateTask,
+  deleteTask,
+} from "../api/task.api";
 
 interface UseTasksProps {
   projectId: string;
@@ -46,7 +51,22 @@ function useTasks({ projectId }: UseTasksProps) {
     return updatedTask;
   };
 
-  return { tasks, loading, error, addTask, updateTaskInList };
+  const removeTaskFromList = async (taskId: string) => {
+    await deleteTask(taskId);
+
+    setTasks((currentTasks) =>
+      currentTasks.filter((task) => task.id !== taskId),
+    );
+  };
+
+  return {
+    tasks,
+    loading,
+    error,
+    addTask,
+    updateTaskInList,
+    removeTaskFromList,
+  };
 }
 
 export default useTasks;

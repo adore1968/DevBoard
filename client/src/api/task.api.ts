@@ -21,7 +21,8 @@ export const updateTask = async (
   data: UpdateTaskData,
 ): Promise<Task> => {
   const response = await api.patch(`/tasks/${taskId}`, data);
-  return response.data.data;
+
+  return response.data.data.task;
 };
 
 export const deleteTask = async (
