@@ -138,7 +138,14 @@ function CreateProjectForm({ onProjectCreated }: CreateProjectFormProps) {
             className="rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             disabled={isSubmitting}
           >
-            {isSubmitting ? "Creando..." : "Crear proyecto"}
+            {isSubmitting ? (
+              <span className="flex items-center gap-2">
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                Creando...
+              </span>
+            ) : (
+              "Crear proyecto"
+            )}
           </button>
         </div>
       </form>

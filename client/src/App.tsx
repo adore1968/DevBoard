@@ -24,6 +24,11 @@ function App() {
           <Route path="/projects" element={<ProjectsPage />} />
 
           <Route path="/projects/:projectId" element={<ProjectDetailsPage />} />
+
+          <Route
+            path="/projects/:projectId/tasks/:taskId"
+            element={<ProjectDetailsPage />}
+          />
         </Route>
       </Routes>
     </BrowserRouter>

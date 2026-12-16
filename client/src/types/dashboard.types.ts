@@ -13,4 +13,16 @@ export interface DashboardStats {
     completed: number;
     overdue: number;
   };
+
+  upcomingTasks: {
+    id: string;
+    title: string;
+    status: "pending" | "in_progress" | "completed";
+    priority: "low" | "medium" | "high";
+    dueDate: string;
+    project: {
+      id: string;
+      name: string;
+    };
+  }[];
 }

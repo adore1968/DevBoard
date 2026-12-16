@@ -6,6 +6,7 @@ import useProjects from "../hooks/useProjects";
 import type { Project } from "../types/project.types";
 import { deleteProject } from "../api/project.api";
 import { useNavigate } from "react-router-dom";
+import Loader from "../components/Loader";
 
 function ProjectsPage() {
   const {
@@ -69,7 +70,9 @@ function ProjectsPage() {
           </div>
 
           {loading && (
-            <p className="text-sm text-slate-500">Cargando proyectos...</p>
+            <div className="rounded-xl border border-slate-200 bg-white">
+              <Loader message="Cargando tus proyectos..." />
+            </div>
           )}
 
           {error && (

@@ -32,7 +32,6 @@ function EditTaskForm({ task, onTaskUpdated, onCancel }: EditTaskFormProps) {
   const {
     register,
     handleSubmit,
-    reset,
     formState: { errors, isSubmitting },
   } = useForm<UpdateTaskFormInput, unknown, UpdateTaskFormData>({
     resolver: zodResolver(updateTaskSchema),
@@ -131,7 +130,14 @@ function EditTaskForm({ task, onTaskUpdated, onCancel }: EditTaskFormProps) {
           disabled={isSubmitting}
           className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-50"
         >
-          {isSubmitting ? "Guardando..." : "Guardar cambios"}
+          {isSubmitting ? (
+            <span className="flex items-center gap-2">
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+              Guardando...
+            </span>
+          ) : (
+            "Guardar cambios"
+          )}
         </button>
 
         <button

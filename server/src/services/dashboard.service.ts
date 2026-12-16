@@ -1,12 +1,16 @@
 import Project from "../models/Project.js";
 import Task from "../models/Task.js";
+import type { IProject } from "../types/project.types.js";
 
 export const getDashboardStats = async (userId: string) => {
   const projects = await Project.find({ owner: userId }).select("_id status");
 
   const projectIds = projects.map((project) => project._id);
 
-  const [taskStats, overdueTasks] = await Promise.all([
+  const today = new Date();
+  today.setUTCHours(0, 0, 0, 0);
+
+  const [taskStats, overdueTasks, upcomingTasks] = await Promise.all([
     Task.aggregate([
       {
         $match: {
@@ -20,11 +24,24 @@ export const getDashboardStats = async (userId: string) => {
         },
       },
     ]),
+
     Task.countDocuments({
       project: { $in: projectIds },
       status: { $ne: "completed" },
-      dueDate: { $lt: new Date() },
+      dueDate: { $lt: today },
     }),
+
+    Task.find({
+      project: { $in: projectIds },
+      status: { $ne: "completed" },
+      dueDate: { $gte: today },
+    })
+      .sort({ dueDate: 1 })
+      .limit(5)
+      .populate<{ project: Pick<IProject, "_id" | "name"> }>(
+        "project",
+        "_id name",
+      ),
   ]);
 
   return {
@@ -43,5 +60,17 @@ export const getDashboardStats = async (userId: string) => {
       completed: taskStats.find((stat) => stat._id === "completed")?.total ?? 0,
       overdue: overdueTasks,
     },
+
+    upcomingTasks: upcomingTasks.map((task) => ({
+      id: task._id,
+      title: task.title,
+      status: task.status,
+      priority: task.priority,
+      dueDate: task.dueDate,
+      project: {
+        id: task.project._id,
+        name: task.project.name,
+      },
+    })),
   };
 };

@@ -7,6 +7,7 @@ import useTasks from "../hooks/useTasks";
 import CreateTaskForm from "../components/CreateTaskForm";
 import EditTaskForm from "../components/EditTaskForm";
 import type { Task } from "../types/task.types";
+import Loader from "../components/Loader";
 
 const getTaskStatusLabel = (status: Task["status"]) => {
   const labels = {
@@ -43,7 +44,7 @@ const isTaskOverdue = (task: Task) => {
 };
 
 function ProjectDetailsPage() {
-  const { projectId } = useParams();
+  const { projectId, taskId } = useParams();
 
   const {
     tasks,
@@ -84,7 +85,9 @@ function ProjectDetailsPage() {
       task.title.toLowerCase().includes(normalizedSearch) ||
       task.description.toLowerCase().includes(normalizedSearch);
 
-    return matchesStatus && matchesPriority && matchesSearch;
+    return (
+      task.id === taskId || (matchesStatus && matchesPriority && matchesSearch)
+    );
   });
 
   const sortedTasks = [...filteredTasks].sort((a, b) => {
@@ -132,8 +135,24 @@ function ProjectDetailsPage() {
     loadProject();
   }, [projectId]);
 
+  useEffect(() => {
+    if (tasksLoading || !taskId) return;
+
+    document
+      .getElementById(`task-${taskId}`)
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [taskId, tasksLoading, tasks]);
   if (loading) {
-    return <p>Cargando proyecto...</p>;
+    return (
+      <main className="min-h-screen bg-slate-100">
+        <Navbar />
+        <div className="mx-auto max-w-7xl p-6 md:p-8">
+          <div className="rounded-xl border border-slate-200 bg-white">
+            <Loader message="Cargando proyecto..." />
+          </div>
+        </div>
+      </main>
+    );
   }
 
   if (error || !project) {
@@ -264,8 +283,11 @@ function ProjectDetailsPage() {
             </div>
           </div>
 
-          {tasksLoading && <p>Cargando tareas...</p>}
-
+          {tasksLoading && (
+            <div className="rounded-xl border border-slate-200 bg-white">
+              <Loader message="Cargando tareas..." />
+            </div>
+          )}
           {tasksError && <p className="text-red-500">{tasksError}</p>}
 
           {!tasksLoading && !tasksError && tasks.length === 0 && (
@@ -290,7 +312,12 @@ function ProjectDetailsPage() {
                 selectedTask?.id === task.id ? (
                   <article
                     key={task.id}
-                    className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                    id={`task-${task.id}`}
+                    className={`rounded-xl border p-5 shadow-sm transition ${
+                      task.id === taskId
+                        ? "border-blue-500 bg-blue-50 ring-2 ring-blue-200"
+                        : "border-slate-200 bg-white"
+                    }`}
                   >
                     <h3 className="mb-4 text-lg font-semibold text-slate-900">
                       Editar tarea
@@ -305,7 +332,12 @@ function ProjectDetailsPage() {
                 ) : (
                   <article
                     key={task.id}
-                    className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                    id={`task-${task.id}`}
+                    className={`rounded-xl border p-5 shadow-sm transition ${
+                      task.id === taskId
+                        ? "border-blue-500 bg-blue-50 ring-2 ring-blue-200"
+                        : "border-slate-200 bg-white"
+                    }`}
                   >
                     <h3 className="text-lg font-semibold text-slate-900">
                       {task.title}
