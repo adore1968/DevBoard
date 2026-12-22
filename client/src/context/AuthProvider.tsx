@@ -11,17 +11,6 @@ function AuthProvider({ children }: AuthProviderProps) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const checkAuth = async () => {
-    try {
-      const response = await api.get("/auth/me");
-      setUser(response.data.data.user);
-    } catch {
-      setUser(null);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const login = async (email: string, password: string) => {
     const response = await api.post("/auth/login", { email, password });
 
@@ -79,7 +68,6 @@ function AuthProvider({ children }: AuthProviderProps) {
         login,
         register,
         logout,
-        checkAuth,
       }}
     >
       {children}

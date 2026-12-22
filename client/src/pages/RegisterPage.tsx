@@ -26,7 +26,7 @@ function RegisterPage() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<RegisterFormData>({ resolver: zodResolver(registerSchema) });
 
   const { register: registerUser } = useAuth();
@@ -95,9 +95,17 @@ function RegisterPage() {
 
         <button
           type="submit"
-          className="w-full rounded bg-blue-600 p-3 font-semibold text-white"
+          disabled={isSubmitting}
+          className="w-full rounded bg-blue-600 p-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Registrarme
+          {isSubmitting ? (
+            <span className="flex items-center justify-center gap-2">
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+              Creando cuenta...
+            </span>
+          ) : (
+            "Registrarme"
+          )}
         </button>
 
         <p className="text-center text-sm text-gray-600">

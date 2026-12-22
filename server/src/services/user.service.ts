@@ -127,6 +127,14 @@ export const updateUserRole = async (
     throw new AppError("User not found", 404);
   }
 
+  if (userFound.role === "admin" && role === "user") {
+    const adminCount = await User.countDocuments({ role: "admin" });
+
+    if (adminCount <= 1) {
+      throw new AppError("Cannot demote the last administrator", 403);
+    }
+  }
+
   userFound.role = role;
 
   await userFound.save();

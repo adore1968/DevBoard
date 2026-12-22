@@ -21,7 +21,7 @@ function LoginPage() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
   });
@@ -70,12 +70,19 @@ function LoginPage() {
             <p className="text-sm text-red-500">{errors.password.message}</p>
           )}
         </div>
-
         <button
           type="submit"
-          className="w-full rounded bg-blue-600 p-3 font-semibold text-white"
+          disabled={isSubmitting}
+          className="w-full rounded bg-blue-600 p-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          Ingresar
+          {isSubmitting ? (
+            <span className="flex items-center justify-center gap-2">
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+              Ingresando...
+            </span>
+          ) : (
+            "Ingresar"
+          )}
         </button>
 
         <p className="text-center text-sm text-gray-600">
