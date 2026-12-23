@@ -37,7 +37,7 @@ export const updateUserProfile = async (
   const updatedUser = await User.findByIdAndUpdate(
     userId,
     { $set: data },
-    { new: true, runValidators: true },
+    { returnDocument: "after", runValidators: true },
   );
 
   if (!updatedUser) {
@@ -135,15 +135,21 @@ export const updateUserRole = async (
     }
   }
 
-  userFound.role = role;
+  const updatedUser = await User.findByIdAndUpdate(
+    userId,
+    { $set: { role } },
+    { returnDocument: "after", runValidators: true },
+  );
 
-  await userFound.save();
+  if (!updatedUser) {
+    throw new AppError("User not found", 404);
+  }
 
   return {
-    id: userFound._id.toString(),
-    name: userFound.name,
-    email: userFound.email,
-    role: userFound.role,
+    id: updatedUser._id.toString(),
+    name: updatedUser.name,
+    email: updatedUser.email,
+    role: updatedUser.role,
   };
 };
 

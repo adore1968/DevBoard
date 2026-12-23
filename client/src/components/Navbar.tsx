@@ -33,7 +33,7 @@ function Navbar() {
         </button>
 
         {/* Navegación */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <NavLink to="/dashboard" className={getNavLinkClass}>
             Dashboard
           </NavLink>
@@ -41,6 +41,12 @@ function Navbar() {
           <NavLink to="/projects" className={getNavLinkClass}>
             Proyectos
           </NavLink>
+
+          {user?.role === "admin" && (
+            <NavLink to="/users" className={getNavLinkClass}>
+              Usuarios
+            </NavLink>
+          )}
         </div>
 
         {/* Usuario y sesión */}
